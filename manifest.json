@@ -1,8 +1,8 @@
 {
   "name": "SmartCast",
   "short_name": "SmartCast",
-  "start_url": "./?app=1",
-  "display": "browser",
+  "start_url": "./",
+  "display": "standalone",
   "background_color": "#eef4fb",
   "theme_color": "#1f5fa8",
   "icons": [

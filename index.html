@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartCast</title>
 <meta name="apple-mobile-web-app-title" content="SmartCast">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <style>
@@ -35,9 +37,9 @@ small{color:#5b6b7d}
 <script>
 var APP='https://script.google.com/a/macros/auto-future.co.jp/s/AKfycbyCOaDZ4vHTZ_VHh9TdNZqqJ0bqRsFZqHOoTCQsGV4KlzOdE1HRd6vMqFDaSOpM7F1x/exec';
 document.getElementById('go').href=APP;
-// ホーム画面のアイコンから開いたとき（?app=1）は、すぐアプリへ
-if(/[?&]app=1/.test(location.search)){location.replace(APP)}
-else{try{history.replaceState(null,'',location.pathname+'?app=1')}catch(e){}}
+// ホーム画面のアイコンから開いたときだけ、すぐアプリへ（Safariで開いたときはこの案内を出したまま）
+var home=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||/[?&]app=1/.test(location.search);
+if(home){location.replace(APP)}
 </script>
 </body>
 </html>
